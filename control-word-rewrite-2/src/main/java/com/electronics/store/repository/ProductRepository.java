@@ -14,4 +14,6 @@ public interface ProductRepository extends JpaRepository<ProductEntity, Long>, J
             "AND av.product.category.slug = :categorySlug")
     List<String> findDistinctAttributeValues(@Param("attrTypeId") Long attrTypeId,
                                              @Param("categorySlug") String categorySlug);
+
+    boolean existsBySlugAndCategoryIdAndIdNot(String slug, Long categoryId, Long id);
 }
