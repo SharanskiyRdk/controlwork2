@@ -42,6 +42,14 @@ public class AdminService {
 
     @Transactional
     public void deleteCategory(Long id) {
+        CategoryEntity category = categoryRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Категория не найдена"));
+        if (!category.getProducts().isEmpty()) {
+            throw new IllegalStateException("Нельзя удалить категорию, содержащую товары");
+        }
+        if (!category.getAllowedAttributeTypeEntities().isEmpty()) {
+            throw new IllegalStateException("Нельзя удалить категорию, у которой есть типы характеристик");
+        }
         categoryRepository.deleteById(id);
     }
 

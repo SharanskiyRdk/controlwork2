@@ -2,9 +2,11 @@ package com.electronics.store.controller;
 
 import com.electronics.store.model.*;
 import com.electronics.store.service.impl.AdminService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -46,7 +48,13 @@ public class AdminController {
     }
 
     @PostMapping("/categories/save")
-    public String saveCategory(@ModelAttribute CategoryEntity category, RedirectAttributes ra) {
+    public String saveCategory(@Valid @ModelAttribute("category") CategoryEntity category,
+                               BindingResult bindingResult,
+                               Model model,
+                               RedirectAttributes ra) {
+        if (bindingResult.hasErrors()) {
+            return "admin-categories-form";
+        }
         adminService.saveCategory(category);
         ra.addFlashAttribute("success", "Категория сохранена");
         return "redirect:/admin/categories";

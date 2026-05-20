@@ -16,16 +16,13 @@ public class CartService {
         this.productRepository = productRepository;
     }
 
-    @Transactional(readOnly = true)
     public void addToCart(Cart cart, Long productId, int quantity) {
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Количество должно быть больше 0");
+        }
         ProductEntity product = productRepository.findById(productId)
                 .orElseThrow(() -> new RuntimeException("Товар не найден"));
-        CartItem item = new CartItem(
-                product.getId(),
-                product.getName(),
-                product.getPrice(),
-                quantity
-        );
+        CartItem item = new CartItem(product.getId(), product.getName(), product.getPrice(), quantity);
         cart.addItem(item);
     }
 
